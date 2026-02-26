@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>红楼梦课程自动化生成工作流</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max_width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 30px;
+        }
+        .sidebar {
+            width: 300px;
+            padding-right: 20px;
+            border-right: 1px solid #eee;
+        }
+        .main-content {
+            flex: 1;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .checkbox-group {
+            margin-bottom: 20px;
+        }
+        .checkbox-group label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        button {
+            background-color: #ff4b4b;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #ff3333;
+        }
+        .output-area {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            min-height: 300px;
+            white-space: pre-wrap;
+            display: none;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+            color: #666;
+        }
+        .config-info {
+            background-color: #e8f4fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 5px solid #2196f3;
+        }
+    </style>
+</head>
+<body>
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1>📚 红楼梦课程自动化生成工作流</h1>
+        <p class="subtitle">这是一个基于网页的自动化工作流演示。它可以帮助你快速生成课程文稿。</p>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <h2>课程设置</h2>
+            
+            <label for="theme">课程主题</label>
+            <input type="text" id="theme" value="红楼梦中的饮食文化">
+            
+            <label for="grade">适用年级</label>
+            <select id="grade">
+                <option value="三年级">三年级</option>
+                <option value="四年级">四年级</option>
+                <option value="五年级" selected>五年级</option>
+                <option value="六年级">六年级</option>
+            </select>
+            
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+            
+            <h3>参考规则</h3>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" checked> 使用文本研读规则 (wenben.md)
+                </label>
+                <label>
+                    <input type="checkbox" checked> 使用设计前提规则 (shejiqianti.md)
+                </label>
+            </div>
+            
+            <button onclick="generateCourse()">开始生成文稿</button>
+        </div>
+        
+        <div class="main-content">
+            <div id="config-display" class="config-info">
+                <p><strong>当前状态：</strong> 等待生成...</p>
+            </div>
+            
+            <div id="loading" class="loading">
+                <p>🔍 正在读取规则文件...</p>
+                <p>🧠 正在分析学情...</p>
+                <p>📝 正在撰写大纲...</p>
+                <p>✨ 正在生成正文...</p>
+            </div>
+            
+            <div id="output" class="output-area"></div>
+        </div>
+    </div>
+
+    <script>
+        function generateCourse() {
+            const theme = document.getElementById('theme').value;
+            const grade = document.getElementById('grade').value;
+            const outputDiv = document.getElementById('output');
+            const loadingDiv = document.getElementById('loading');
+            const configDisplay = document.getElementById('config-display');
+            
+            // Show loading
+            outputDiv.style.display = 'none';
+            loadingDiv.style.display = 'block';
+            configDisplay.innerHTML = `<p><strong>正在为 ${grade} 生成关于“${theme}”的课程...</strong></p>`;
+            
+            // Simulate processing time
+            let steps = [
+                "🔍 正在读取规则文件...",
+                "🧠 正在分析学情...",
+                "📝 正在撰写大纲...",
+                "✨ 正在生成正文..."
+            ];
+            
+            let stepIndex = 0;
+            const interval = setInterval(() => {
+                if (stepIndex < steps.length) {
+                    loadingDiv.innerHTML = steps.slice(0, stepIndex + 1).map(s => `<p>${s}</p>`).join('');
+                    stepIndex++;
+                } else {
+                    clearInterval(interval);
+                    finishGeneration(theme, grade);
+                }
+            }, 800);
+        }
+        
+        function finishGeneration(theme, grade) {
+            const loadingDiv = document.getElementById('loading');
+            const outputDiv = document.getElementById('output');
+            const configDisplay = document.getElementById('config-display');
+            
+            loadingDiv.style.display = 'none';
+            outputDiv.style.display = 'block';
+            configDisplay.innerHTML = `<p><strong>✅ 生成完成！</strong></p>`;
+            
+            const content = `
+# 《${theme}》课程文稿
+## 适用年级：${grade}
+
+### 一、 课程目标
+1. 让学生了解《红楼梦》中关于${theme}的描写。
+2. 结合${grade}学生的认知特点，培养对传统文化的兴趣。
+
+### 二、 教学过程
+
+#### 1. 导入环节 (5分钟)
+教师展示相关图片，引导学生思考：${theme}在今天的生活中是什么样的？
+
+#### 2. 文本研读 (15分钟)
+阅读《红楼梦》相关选段，找出描写${theme}的句子。
+例如：......
+
+#### 3. 小组讨论 (10分钟)
+分组讨论：如果不了解当时的背景，我们会怎么看待${theme}？
+
+#### 4. 总结与作业 (5分钟)
+总结本课要点，布置相关作业。
+
+---
+*注：此文稿由自动化工作流基于您的规则生成。*
+            `;
+            
+            outputDiv.textContent = content;
+        }
+    </script>
+</body>
+</html>

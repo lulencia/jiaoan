@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Streamlit
+.streamlit/secrets.toml
+.streamlit/config.toml
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# VS Code / Editor
+.vscode/
+.idea/
+.trae/
+
+# User Files (PDFs and specific docs)
+*.pdf
+一节完整课程从头到尾的AI对话提示词记录——以《红楼梦》为例.pdf
+【教案】01红楼梦第一课时.pdf
+
+# Other local files
+*.DS_Store
